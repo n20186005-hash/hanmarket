@@ -1,0 +1,34 @@
+---
+// Homepage internal-linking cluster: lists every published topic grouped by theme
+// so the new guide pages are discoverable and self-link to one another.
+import { TOPICS, TOPIC_GROUPS } from "../data/topics";
+import type { Language } from "../data/content";
+
+interface Props {
+  lang: Language;
+}
+const { lang } = Astro.props;
+const vi = lang === "vi";
+const groups = Object.entries(TOPIC_GROUPS).sort((a, b) => a[1].order - b[1].order);
+const byGroup = (gid: string) => TOPICS.filter((t) => t.group === gid);
+---
+<section class="topic-cluster" id={vi ? "cam-nang" : "guides"}>
+  <div class="wrap">
+    <p class="eyebrow">{vi ? "Khám phá thêm" : "Explore more"}</p>
+    <h2 class="display section-title">{vi ? "Cẩm nang Chợ Hàn" : "Han Market guides"}</h2>
+    <p class="cluster-intro">{vi ? "Các hướng dẫn về giờ mở cửa, mua sắm, ăn uống và đi bộ quanh trung tâm Đà Nẵng." : "Practical guides on opening hours, shopping, food and walking around central Da Nang."}</p>
+    {groups.map(([gid, g]) => (
+      <div class="cluster-group">
+        <h3 class="cluster-group-title">{vi ? g.vi : g.en}</h3>
+        <div class="cluster-grid">
+          {byGroup(gid).map((t) => (
+            <a class="cluster-card" href={lang === "vi" ? `/${t.slug.vi}/` : `/en/${t.slug.en}/`}>
+              <span class="cluster-card-title">{t[lang].h1}</span>
+              <span class="cluster-card-desc">{t[lang].lead}</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    ))}
+  </div>
+</section>

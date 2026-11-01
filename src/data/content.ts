@@ -36,10 +36,14 @@ export const text = {
       [
         "#ban-do",
         "Bản đồ"
+      ],
+      [
+        "#cam-nang",
+        "Cẩm nang"
       ]
     ],
     "meta": {
-      "title": "Chợ Hàn Đà Nẵng: giờ mở cửa, địa chỉ & kinh nghiệm đi chợ",
+      "title": "Chợ Hàn Đà Nẵng: giờ mở cửa, mua sắm & đi bộ quanh trung tâm",
       "description": "Tìm Chợ Hàn tại 119 Trần Phú, Đà Nẵng: giờ tham khảo theo nguồn du lịch thành phố, đường đi, mua sắm và lưu ý trước khi đến."
     },
     "hero": {
@@ -53,7 +57,7 @@ export const text = {
     "hours": {
       "title": "Chợ Hàn mở cửa lúc mấy giờ?",
       "body": "Cổng du lịch thành phố Đà Nẵng ghi giờ 06:00–19:00 hằng ngày trong bài ngày 09/10/2023. Đây là giờ tham khảo từ nguồn đã công bố, không bảo đảm mọi quầy đều mở suốt khung giờ này. Lịch lễ và hoạt động từng quầy có thể khác; kiểm tra thông báo tại chợ trước chuyến đi quan trọng.",
-      "snapshot": "Google Maps hiển thị mức 3,9/5 từ 45.939 lượt đánh giá khi kiểm tra ngày 23/10/2026. Đây là đánh giá bên thứ ba, có thể thay đổi; xem hồ sơ trực tiếp để biết thông tin mới."
+      "snapshot": "Google Maps hiển thị mức 3,9/5 từ 46.103 lượt đánh giá khi kiểm tra ngày 01/11/2026. Đây là đánh giá bên thứ ba, có thể thay đổi; xem hồ sơ trực tiếp để biết thông tin mới."
     },
     "shopping": {
       "title": "Có gì ở Chợ Hàn?",
@@ -191,10 +195,14 @@ export const text = {
       [
         "#map",
         "Map"
+      ],
+      [
+        "#guides",
+        "Guides"
       ]
     ],
     "meta": {
-      "title": "Han Market Da Nang: Opening Hours, Address & Shopping Guide",
+      "title": "Han Market Da Nang: Opening Hours, Shopping & Nearby Walks",
       "description": "Plan a visit to Han Market at 119 Tran Phu, Da Nang: city tourism opening-hour guidance, directions, what to buy and practical shopping tips."
     },
     "hero": {
@@ -208,7 +216,7 @@ export const text = {
     "hours": {
       "title": "What time does Han Market open and close?",
       "body": "Da Nang’s city tourism portal lists 06:00–19:00 daily in its article dated 9 October 2023. Treat this published schedule as a planning reference: individual stalls may open later or finish earlier, and holiday arrangements can differ. Check notices at the market before a time-sensitive visit.",
-      "snapshot": "Google Maps showed 3.9/5 from 45,939 ratings when checked on 23 October 2026. This is a changing third-party snapshot; open the live listing for updates."
+      "snapshot": "Google Maps showed 3.9/5 from 46,103 ratings when checked on 1 November 2026. This is a changing third-party snapshot; open the live listing for updates."
     },
     "shopping": {
       "title": "What can you buy at Han Market?",

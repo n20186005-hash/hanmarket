@@ -1,0 +1,75 @@
+---
+// Renders one long-tail topic page for a given language.
+// Content, FAQ and related links all come from the topic registry so the two
+// language editions stay in sync and self-link through the cluster.
+import MainLayout from "../layouts/MainLayout.astro";
+import { getTopic, topicRelated } from "../data/topics";
+import type { Language } from "../data/content";
+import { buildTopicSchemas } from "../lib/schema";
+
+interface Props {
+  topicId: string;
+  lang: Language;
+}
+const { topicId, lang } = Astro.props;
+const topic = getTopic(topicId);
+if (!topic) return Astro.redirect("/404");
+
+const c = topic[lang];
+const vi = lang === "vi";
+const path = vi ? `/${topic.slug.vi}/` : `/en/${topic.slug.en}/`;
+const schemas = buildTopicSchemas(topic, lang, path, Astro.site?.toString());
+const related = topicRelated(topic, lang);
+const updated = c.updated;
+---
+<MainLayout lang={lang} title={c.metaTitle} description={c.metaDescription} path={path} structuredData={schemas}>
+  <section class="hero topic-hero">
+    <img class="hero-photo" src="/images/han-market-overview.jpg" alt={vi ? "Ảnh tư liệu Chợ Hàn" : "Historical photograph of Han Market"} width="1280" height="853" fetchpriority="high" />
+    <div class="wrap"><div class="hero-copy">
+      <p class="eyebrow">{vi ? "Cẩm nang độc lập · Đà Nẵng" : "Independent guide · Da Nang"}</p>
+      <h1 class="display" id="topic-title">{c.h1}</h1>
+      <p class="hero-lead">{c.lead}</p>
+    </div></div>
+  </section>
+
+  {c.sections.map((s) => (
+    <section class="rail-section" id={s.id} aria-labelledby={`${s.id}-title`}>
+      <div class="wrap intro-grid">
+        <div><p class="eyebrow">{vi ? "Hướng dẫn" : "Guide"}</p><h2 class="display section-title" id={`${s.id}-title`}>{s.title}</h2></div>
+        <div class="section-text">
+          <p set:html={s.body}></p>
+          {s.bullets && <ul class="topic-bullets">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
+        </div>
+      </div>
+    </section>
+  ))}
+
+  {related.length > 0 && (
+    <section class="related">
+      <div class="wrap">
+        <p class="eyebrow">{vi ? "Đọc tiếp" : "Read next"}</p>
+        <h2 class="display section-title">{vi ? "Hướng dẫn liên quan" : "Related guides"}</h2>
+        <div class="related-grid">
+          {related.map((r) => <a class="related-card" href={r.href}><span>{r.title}</span></a>)}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <section class="faq" id="faq" aria-labelledby="faq-title">
+    <div class="wrap faq-layout">
+      <div><p class="eyebrow">{vi ? "Câu hỏi thường gặp" : "Visitor questions"}</p><h2 class="display section-title" id="faq-title">{vi ? "Trước khi đến" : "Before you go"}</h2></div>
+      <div class="faq-list">{c.faq.map((f) => <details><summary>{f.q}</summary><p>{f.a}</p></details>)}</div>
+    </div>
+  </section>
+
+  <section class="source-note">
+    <div class="wrap">
+      <div class="source-body">
+        <p class="source-label">{vi ? `Cập nhật: ${updated}` : `Updated: ${updated}`}</p>
+        <p>{vi ? "Cẩm nang du lịch độc lập của bên thứ ba; không phải website chính thức của Chợ Hàn hoặc cơ quan du lịch. Giờ và thông tin có thể thay đổi; xác nhận tại chợ trước chuyến đi." : "An independent third-party visitor guide; not the official website of Han Market or the tourism authority. Hours and details can change; confirm at the market before visiting."}</p>
+        <p><a href="https://danangfantasticity.com/en/discovery/famous-local-markets-in-danang" target="_blank" rel="noopener noreferrer">{vi ? "Nguồn: Cổng du lịch thành phố Đà Nẵng ↗" : "Source: Da Nang city tourism portal ↗"}</a></p>
+      </div>
+    </div>
+  </section>
+</MainLayout>

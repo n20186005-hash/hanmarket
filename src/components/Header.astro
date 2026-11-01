@@ -1,12 +1,13 @@
 ---
 // River-market editorial style: a compact navigation bar uses the generated indigo market emblem as the recognisable anchor.
 import { text, type Language } from "../data/content";
+import { languagePair } from "../lib/routes";
 const { lang } = Astro.props as { lang: Language };
 const c = text[lang];
-const pairs: Record<string,string> = {"/":"/en/", "/chinh-sach-rieng-tu/":"/en/privacy-policy/", "/dieu-khoan-su-dung/":"/en/terms-of-use/", "/tuy-chon-cookie/":"/en/cookie-settings/"};
 const path = Astro.url.pathname;
-const viPath = lang === "vi" ? path : Object.keys(pairs).find(k => pairs[k] === path) || "/";
-const enPath = pairs[viPath] || "/en/";
+const pair = languagePair(path);
+const viPath = pair.vi;
+const enPath = pair.en;
 ---
 <header class="site-header">
   <div class="wrap header-row">

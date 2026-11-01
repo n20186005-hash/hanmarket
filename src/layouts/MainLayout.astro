@@ -4,6 +4,7 @@ import "../styles/global.css";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import { text, type Language } from "../data/content";
+import { languagePair } from "../lib/routes";
 
 interface Props {
   lang: Language;
@@ -18,8 +19,8 @@ const { lang, title, description, path, structuredData } = Astro.props;
 const content = text[lang];
 const site = Astro.site;
 const absoluteUrl = site ? new URL(path, site).toString() : undefined;
-const pairs: Record<string, string> = {"/":"/en/", "/chinh-sach-rieng-tu/":"/en/privacy-policy/", "/dieu-khoan-su-dung/":"/en/terms-of-use/", "/tuy-chon-cookie/":"/en/cookie-settings/"};
-const alternatePath = pairs[path] || Object.keys(pairs).find(key => pairs[key] === path);
+const pair = languagePair(path);
+const alternatePath = lang === "vi" ? pair.en : pair.vi;
 const alternateUrl = site && alternatePath ? new URL(alternatePath, site).toString() : undefined;
 const defaultPath = lang === "vi" ? path : alternatePath;
 const socialImage = site ? new URL("/images/han-market-overview.jpg", site).toString() : undefined;

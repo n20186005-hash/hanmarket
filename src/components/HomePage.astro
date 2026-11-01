@@ -1,6 +1,7 @@
 ---
 import { market, text, type Language } from "../data/content";
 import WeatherSection from "./WeatherSection.astro";
+import TopicLinks from "./TopicLinks.astro";
 const { lang } = Astro.props as { lang: Language };
 const c = text[lang];
 const vi = lang === "vi";
@@ -19,3 +20,4 @@ const ids = vi ? { hours: "gio-mo-cua", explore: "kham-pha", getting: "di-chuyen
 <section class="map-section" id={ids.map} aria-labelledby="map-title"><div class="wrap map-layout"><div><p class="eyebrow">{vi ? "Điểm chợ · không phải vị trí máy ảnh" : "Market pin · location reference"}</p><h2 class="display section-title" id="map-title">{vi ? "Tìm Chợ Hàn trên bản đồ" : "Find Han Market on the map"}</h2><div class="map-address"><strong>{vi ? "Địa chỉ" : "Address"}</strong><p>{market.address}</p></div><p><a class="btn btn-primary" href={market.mapsShareUrl} target="_blank" rel="noopener noreferrer">{vi ? "Mở chỉ đường Google Maps ↗" : "Open Google Maps directions ↗"}</a></p><p>{vi ? "Ưu tiên biển báo và chỉ dẫn tại chỗ. Bản đồ Google có chính sách riêng." : "Follow signs and directions on arrival. Google’s policies apply to its map."}</p></div><div class="map-frame"><iframe title={vi ? "Bản đồ vị trí Chợ Hàn" : "Han Market location map"} src="https://www.google.com/maps?q=16.0680836,108.224069&z=17&output=embed" loading="lazy" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div></div></section>
 <WeatherSection lang={lang} />
 <section class="faq" id="faq" aria-labelledby="faq-title"><div class="wrap faq-layout"><div><p class="eyebrow">{c.faq.eyebrow}</p><h2 class="display section-title" id="faq-title">{c.faq.title}</h2></div><div class="faq-list">{c.faq.items.map(([question,answer])=><details><summary>{question}</summary><p>{answer}</p></details>)}</div></div></section>
+<TopicLinks lang={lang} />
