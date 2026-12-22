@@ -119,7 +119,7 @@ export const text = {
     "weather": {
       "eyebrow": "Thời tiết · Khu vực chợ",
       "title": "Thời tiết tham khảo cho chuyến đi",
-      "copy": "Dự báo mô hình Open-Meteo, không phải thông báo vận hành chợ. Kiểm tra cảnh báo địa phương khi thời tiết xấu."
+      "copy": "Xem dự báo và cảnh báo thời tiết cho Đà Nẵng từ Trung tâm Dự báo khí tượng thủy văn quốc gia."
     },
     "faq": {
       "eyebrow": "Câu hỏi thường gặp",
@@ -278,7 +278,7 @@ export const text = {
     "weather": {
       "eyebrow": "Weather · Market area",
       "title": "Weather for planning your visit",
-      "copy": "An Open-Meteo model forecast, rather than a market operating notice. Check local warnings during severe weather."
+      "copy": "Vietnam’s National Center for Hydrometeorological Forecasting publishes local forecasts and severe weather alerts."
     },
     "faq": {
       "eyebrow": "Visitor questions",

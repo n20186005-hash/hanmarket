@@ -16,12 +16,16 @@ const values = {
           "Cloudflare cung cấp hạ tầng website. Bản đồ nhúng Google Maps và phông chữ Google Fonts có thể nhận địa chỉ IP, thông tin trình duyệt và dữ liệu yêu cầu khi được tải, kể cả khi phân tích bị tắt."
         ],
         [
+          "Liên kết tiếp thị",
+          "Một số liên kết đến Viator là liên kết tiếp thị. Khi bạn mở liên kết, Viator và các đối tác có thể dùng cookie và xử lý thông tin về lượt truy cập hoặc đơn đặt tour của bạn. Chúng tôi có thể nhận hoa hồng từ các đơn đủ điều kiện."
+        ],
+        [
           "Google Analytics tùy chọn",
           "Google Analytics (G-HXM22WWPKP) chỉ tải sau khi bạn bật phân tích. Dịch vụ có thể xử lý định danh cookie và dữ liệu sử dụng; không nên coi dữ liệu này là hoàn toàn ẩn danh. Bạn có thể từ chối hoặc rút lựa chọn trên trang tùy chọn phân tích."
         ],
         [
           "Bộ nhớ trên thiết bị",
-          "Lựa chọn phân tích được lưu bằng localStorage. Khi rút lựa chọn, trang tắt đo lường tiếp theo và xóa cookie Analytics có thể truy cập ở đường dẫn gốc; thao tác này không xóa dữ liệu đã gửi trước đó. Service worker lưu đệm ảnh và biểu tượng, không lưu API thời tiết hoặc trang điều hướng."
+          "Lựa chọn phân tích được lưu bằng localStorage. Khi rút lựa chọn, trang tắt đo lường tiếp theo và xóa cookie Analytics có thể truy cập ở đường dẫn gốc; thao tác này không xóa dữ liệu đã gửi trước đó. Service worker lưu đệm ảnh và biểu tượng."
         ]
       ]
     },
@@ -38,7 +42,7 @@ const values = {
         ],
         [
           "Thời tiết & liên kết",
-          "Dự báo thời tiết là dữ liệu mô hình, không phải cảnh báo khẩn cấp hoặc xác nhận đóng mở chợ. Liên kết bên ngoài có điều khoản và chính sách riêng."
+          "Trung tâm Dự báo khí tượng thủy văn quốc gia công bố dự báo và cảnh báo. Hãy kiểm tra giờ mở cửa trực tiếp với chợ. Liên kết bên ngoài có điều khoản và chính sách riêng."
         ],
         [
           "Ảnh & nội dung",
@@ -74,7 +78,7 @@ const values = {
         ],
         [
           "Affiliate links",
-          "Some links to Viator are affiliate links. If you follow one, Viator and its partners may process information about your visit or booking under their own privacy policies. We may earn a commission on qualifying bookings."
+          "Some links to Viator are affiliate links. If you follow one, Viator and its partners may use cookies and process information about your visit or booking under their own privacy policies. We may earn a commission on qualifying bookings."
         ],
         [
           "Optional Google Analytics",
@@ -82,7 +86,7 @@ const values = {
         ],
         [
           "Device storage",
-          "Your analytics choice is stored in localStorage. Withdrawal disables further measurement and clears accessible Analytics cookies at the root path; it does not erase data already sent. The service worker caches images and icons, rather than weather API responses or page navigations."
+          "Your analytics choice is stored in localStorage. Withdrawal disables further measurement and clears accessible Analytics cookies at the root path; it does not erase data already sent. The service worker caches images and icons."
         ]
       ]
     },
@@ -99,7 +103,7 @@ const values = {
         ],
         [
           "Weather & links",
-          "Weather is model data, rather than an emergency warning or confirmation of market closures. External links have their own terms and policies."
+          "The National Center for Hydrometeorological Forecasting publishes forecasts and alerts. Confirm opening hours directly with the market. External links have their own terms and policies."
         ],
         [
           "Photographs & content",
@@ -125,4 +129,4 @@ const values = {
 const page = values[lang][kind];
 ---
 <section class="policy-hero"><div class="wrap"><p class="eyebrow">{lang === "vi" ? "Thông tin website" : "Website information"}</p><h1 class="display">{page.title}</h1></div></section>
-<article class="wrap policy-body"><aside class="policy-aside">{lang === "vi" ? "Cập nhật: 23/10/2026" : "Updated: 23 October 2026"}</aside><div class="policy-content">{page.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}{(kind === "privacy" || kind === "cookies") && <section><h2>Cloudflare Web Analytics (RUM)</h2><p>{lang === "vi" ? "Hạ tầng website có beacon hiệu năng Cloudflare, độc lập với Google Analytics. Lựa chọn phân tích ở đây chỉ điều khiển tích hợp Google Analytics của trang, không điều khiển beacon của hạ tầng. Việc có mã script không xác nhận rằng dữ liệu đo lường đã được gửi trong một lượt truy cập cụ thể." : "The hosting service includes a Cloudflare performance beacon, separate from Google Analytics. This analytics choice controls the site’s Google Analytics integration, not the hosting beacon. The presence of its script does not confirm that metrics were sent during a particular visit."} <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">{lang === "vi" ? "Tài liệu Cloudflare về thu thập dữ liệu" : "Cloudflare documentation on data collection"}</a>.</p></section>}<p><a href={lang === "vi" ? "/tuy-chon-cookie/" : "/en/cookie-settings/"}>{lang === "vi" ? "Quản lý phân tích" : "Manage analytics"}</a> · <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy</a> · <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare Privacy</a></p>{kind === "cookies" && <CookiePreferences lang={lang} />}</div></article>
+<article class="wrap policy-body"><aside class="policy-aside">{lang === "vi" ? "Cập nhật: 23/10/2026" : "Updated: 23 October 2026"}</aside><div class="policy-content">{page.sections.map(([heading,body])=><section><h2>{heading}</h2><p>{body}</p></section>)}{(kind === "privacy" || kind === "cookies") && <section><h2>Cloudflare Web Analytics (RUM)</h2><p>{lang === "vi" ? "Hạ tầng website có beacon hiệu năng Cloudflare, độc lập với Google Analytics. Lựa chọn phân tích ở đây chỉ điều khiển tích hợp Google Analytics của trang, không điều khiển beacon của hạ tầng. Việc có mã script không xác nhận rằng dữ liệu đo lường đã được gửi trong một lượt truy cập cụ thể." : "The hosting service includes a Cloudflare performance beacon, separate from Google Analytics. This analytics choice controls the site’s Google Analytics integration, not the hosting beacon. The presence of its script does not confirm that metrics were sent during a particular visit."} <a href="https://developers.cloudflare.com/web-analytics/data-metrics/data-origin-and-collection/">{lang === "vi" ? "Tài liệu Cloudflare về thu thập dữ liệu" : "Cloudflare documentation on data collection"}</a>.</p></section>}<p><a href={lang === "vi" ? "/tuy-chon-cookie/" : "/en/cookie-settings/"}>{lang === "vi" ? "Quản lý phân tích" : "Manage analytics"}</a> · <a href="https://policies.google.com/privacy" rel="noopener noreferrer" target="_blank">Google Privacy</a> · <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener noreferrer" target="_blank">Cloudflare Privacy</a></p>{kind === "privacy" && <p><a href="https://www.viator.com/support/privacyPolicy" rel="noopener noreferrer" target="_blank">{lang === "vi" ? "Chính sách riêng tư và cookie Viator" : "Viator Privacy and Cookies Statement"}</a></p>}{kind === "cookies" && <CookiePreferences lang={lang} />}</div></article>

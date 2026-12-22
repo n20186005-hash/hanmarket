@@ -338,56 +338,16 @@ button, input { font: inherit; }
 
 /* Weather */
 .weather { padding-block: clamp(74px,10vw,130px); background: linear-gradient(180deg, var(--indigo) 0%, #163844 100%); color: white; }
-.weather-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: clamp(34px,7vw,80px); align-items: start; }
 .weather .eyebrow { color: #f2b08e; }
 .weather h2 { margin: 0; color: white; font-size: clamp(2.6rem,5vw,4.6rem); }
 .weather-copy { max-width: 460px; margin: 16px 0 24px; color: rgba(255,255,255,.8); font-size: .98rem; }
-.weather-card { padding: 26px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); }
-.weather-temp { display: flex; align-items: baseline; gap: 6px; }
-.weather-temp #w-temp { font: 700 clamp(3.4rem,7vw,5rem)/1 var(--display); letter-spacing: -.04em; }
-.weather-unit { color: #f2b08e; font: 700 1.2rem var(--mono); }
-.weather-desc { margin-top: 6px; }
-.weather-desc #w-desc { font: 600 1.2rem var(--display); }
-.weather-sub { display: block; margin-top: 4px; color: rgba(255,255,255,.7); font-size: .82rem; }
-.weather-meta { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 18px 0 0; padding: 16px 0 0; border-top: 1px solid rgba(255,255,255,.14); list-style: none; }
-.weather-meta li { font-size: .82rem; color: rgba(255,255,255,.72); }
-.weather-meta b { color: white; font: 700 .95rem var(--sans); }
-.weather-umbrella { margin: 14px 0 0; padding: 10px 14px; background: rgba(242,176,142,.16); color: #ffd9c2; font: 700 .8rem var(--mono); letter-spacing: .03em; }
-.weather-updated { margin: 0 0 14px; color: rgba(255,255,255,.6); font: 700 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.weather-days { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
-.weather-day { display: grid; grid-template-columns: 1fr auto; grid-template-areas: "day temp" "date precip" "text text"; gap: 4px 10px; padding: 16px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.1); }
-.weather-day .wd-day { grid-area: day; font: 700 1rem var(--display); }
-.weather-day .wd-date { grid-area: date; color: rgba(255,255,255,.6); font-size: .76rem; }
-.weather-day .wd-text { grid-area: text; margin-top: 4px; color: rgba(255,255,255,.85); font-size: .84rem; }
-.weather-day .wd-temp { grid-area: temp; text-align: right; font: 600 1.05rem var(--sans); }
-.weather-day .wd-temp b { color: #f2b08e; }
-.weather-day .wd-precip { grid-area: precip; text-align: right; color: rgba(255,255,255,.7); font-size: .76rem; }
 
 /* Responsive for new sections */
 @media (max-width: 840px) {
   .services-grid, .plans-grid, .itineraries-grid, .responsibility-grid, .transport-detail-list { grid-template-columns: 1fr; }
-  .weather-grid, .weather-days { grid-template-columns: 1fr; }
 }
 
-/* Weather — visitor advice */
-.weather-advice { margin-top: clamp(28px,5vw,48px); }
-.advice-risk { display: block; margin: 0 0 22px; padding: 16px 18px; background: rgba(242,176,142,.16); border: 1px solid rgba(242,176,142,.5); border-left: 4px solid #f2b08e; }
-.advice-risk[hidden] { display: none; }
-.advice-risk strong { display: block; margin-bottom: 6px; color: #ffd9c2; font: 700 .74rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.advice-risk ul { margin: 0; padding-left: 18px; }
-.advice-risk li { color: #ffe3d2; font-size: .9rem; }
-.advice-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-.advice-col { background: rgba(255,255,255,.05); border: 1px solid rgba(255,255,255,.1); padding: 18px; }
-.advice-col[hidden] { display: none; }
-.advice-col h3 { margin: 0 0 10px; color: #f2b08e; font: 700 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; }
-.advice-col ul { margin: 0; padding-left: 16px; }
-.advice-col li { color: rgba(255,255,255,.9); font-size: .88rem; margin: 5px 0; }
-
-@media (max-width: 840px) {
-  .advice-grid { grid-template-columns: 1fr; }
-}
-
-.photo-credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.photo-credits figure{margin:0}.photo-credits img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.photo-credits figcaption{font-size:.8rem;line-height:1.8;margin-top:.5rem}.site-footer #photo-credits h2{font-size:1.2rem}.weather [hidden]{display:none!important}@media(max-width:600px){.photo-credits{grid-template-columns:1fr}.hero-fact{max-width:90%;font-size:.75rem}}
+.photo-credits{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem;margin:1.5rem 0}.photo-credits figure{margin:0}.photo-credits img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover}.photo-credits figcaption{font-size:.8rem;line-height:1.8;margin-top:.5rem}.site-footer #photo-credits h2{font-size:1.2rem}@media(max-width:600px){.photo-credits{grid-template-columns:1fr}.hero-fact{max-width:90%;font-size:.75rem}}
 
 .mobile-menu{position:relative}.mobile-menu summary{cursor:pointer;font-size:.8rem}.mobile-menu>div{position:absolute;right:0;top:2rem;z-index:30;background:#f4f0e7;color:#1d4051;min-width:12rem;padding:.8rem;box-shadow:0 5px 20px #0002}.mobile-menu>div>a{display:block;padding:.5rem}
 
@@ -395,7 +355,7 @@ section[id]{scroll-margin-top:6.5rem}@media(max-width:560px){.header-row{flex-wr
 
 /* Optional tour on the English Hai Chau guide. */
 .tour-section { background: var(--paper, #f7f4ec); }
-.tour-disclosure { font-size: .9rem; }
+.tour-disclosure { margin-block: .6rem .8rem; font-size: .9rem; }
 .tour-cta { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; max-width: 100%; padding: .85rem 1.2rem; background: #174f45; color: #fff; text-align: center; text-decoration: none; font-weight: 700; border-radius: .3rem; }
 .tour-cta:focus-visible { outline: 3px solid #a15128; outline-offset: 4px; }
 @media (max-width: 600px) { .tour-cta { display: flex; width: 100%; } }

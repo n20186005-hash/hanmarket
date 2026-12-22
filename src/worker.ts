@@ -1,4 +1,3 @@
-import { fetchWeather } from "./lib/weather";
 export interface Env { ASSETS: { fetch(request: Request): Promise<Response> }; }
 export default {
  async fetch(request: Request, env: Env): Promise<Response> {
@@ -6,8 +5,8 @@ export default {
   if (url.protocol === "http:" && url.hostname === "hanmarket.org") {url.protocol="https:";return Response.redirect(url.toString(),308);}
   if (url.pathname === "/api/weather") {
    if (request.method !== "GET") return new Response(null,{status:405,headers:{Allow:"GET","Cache-Control":"no-store"}});
-   try { const data=await fetchWeather(url.searchParams.get("lang")==="vi"?"vi":"en");return Response.json(data,{headers:{"Cache-Control":"public, max-age=1800, s-maxage=1800"}}); }
-   catch {return Response.json({error:"unavailable"},{status:503,headers:{"Cache-Control":"no-store"}});}
+   const forecast = url.searchParams.get("lang") === "vi" ? "/#thoi-tiet" : "/en/#weather";
+   return Response.json({ forecast }, { status: 410, headers: { "Cache-Control": "no-store" } });
   }
   const response=await env.ASSETS.fetch(request);
   if (response.status === 404 || /^\/(?:en\/)?404(?:\.html|\/)?$/.test(url.pathname)) {

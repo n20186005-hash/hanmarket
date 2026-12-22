@@ -1092,7 +1092,7 @@ export const TOPICS: Topic[] = [
         {
           id: "trinh-tu",
           title: "Trình tự gợi ý",
-          body: "Bắt đầu tại <strong>Chợ Hàn</strong> buổi sáng, ghé Bảo tàng Đà Nẵng để hiểu lịch sử thành phố, ăn trưa gần Bạch Đằng, rồi đi Chợ Cồn hoặc dạo bờ sông vào chiều.",
+          body: "Bắt đầu tại <strong>Chợ Hàn</strong> buổi sáng. Bạn có thể tự do vào chợ miễn phí. Sau đó, ghé Bảo tàng Đà Nẵng để tìm hiểu lịch sử thành phố, ăn trưa gần Bạch Đằng rồi đi Chợ Cồn hoặc dạo bờ sông.",
           bullets: [
             "Sáng: Chợ Hàn + Bảo tàng Đà Nẵng",
             "Trưa: ăn gần Bạch Đằng",
