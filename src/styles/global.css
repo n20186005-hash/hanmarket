@@ -392,3 +392,10 @@ button, input { font: inherit; }
 .mobile-menu{position:relative}.mobile-menu summary{cursor:pointer;font-size:.8rem}.mobile-menu>div{position:absolute;right:0;top:2rem;z-index:30;background:#f4f0e7;color:#1d4051;min-width:12rem;padding:.8rem;box-shadow:0 5px 20px #0002}.mobile-menu>div>a{display:block;padding:.5rem}
 
 section[id]{scroll-margin-top:6.5rem}@media(max-width:560px){.header-row{flex-wrap:wrap;row-gap:6px;padding-block:9px}.mobile-nav{margin-left:auto;gap:8px}}
+
+/* Optional tour on the English Hai Chau guide. */
+.tour-section { background: var(--paper, #f7f4ec); }
+.tour-disclosure { font-size: .9rem; }
+.tour-cta { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-height: 48px; max-width: 100%; padding: .85rem 1.2rem; background: #174f45; color: #fff; text-align: center; text-decoration: none; font-weight: 700; border-radius: .3rem; }
+.tour-cta:focus-visible { outline: 3px solid #a15128; outline-offset: 4px; }
+@media (max-width: 600px) { .tour-cta { display: flex; width: 100%; } }
