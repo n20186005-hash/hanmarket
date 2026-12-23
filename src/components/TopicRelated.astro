@@ -1,0 +1,21 @@
+---
+import type { Language } from "../data/content";
+
+interface Props {
+  related: { href: string; title: string }[];
+  lang: Language;
+}
+const { related, lang } = Astro.props;
+const vi = lang === "vi";
+---
+{related.length > 0 && (
+  <section class="related">
+    <div class="wrap">
+      <p class="eyebrow">{vi ? "Đọc tiếp" : "Read next"}</p>
+      <h2 class="display section-title">{vi ? "Hướng dẫn liên quan" : "Related guides"}</h2>
+      <div class="related-grid">
+        {related.map((r) => <a class="related-card" href={r.href}><span>{r.title}</span></a>)}
+      </div>
+    </div>
+  </section>
+)}

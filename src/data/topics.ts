@@ -16,6 +16,8 @@ export interface TopicSection {
   title: string;
   body: string;
   bullets?: string[];
+  paragraphs?: string[];
+  stops?: { title: string; body: string }[];
 }
 
 export interface TopicFaq {
@@ -1082,98 +1084,288 @@ export const TOPICS: Topic[] = [
     slug: { vi: "nua-ngay-hai-chau", en: "half-day-hai-chau" },
     related: ["lunch-near-han-market", "two-hour-walk", "han-market-vs-con-market"],
     vi: {
-      updated: "01/11/2026",
+      updated: "23/12/2026",
       metaTitle: "Nửa ngày ở Hải Châu: Chợ Hàn, bảo tàng & sông Hàn",
       metaDescription:
-        "Lộ trình nửa ngày quận Hải Châu: Chợ Hàn, Bảo tàng Đà Nẵng, Chợ Cồn và bờ sông. Gợi ý trình tự và ăn trưa.",
+        "Lộ trình 4 giờ ở Hải Châu, Đà Nẵng: cổng vào Chợ Hàn, Bảo tàng Đà Nẵng, ăn trưa và dạo sông Hàn hoặc ghé Chợ Cồn. Có cách đi khi mưa và dự trù chi phí.",
       h1: "Nửa ngày khám phá Hải Châu",
       lead: "Hải Châu tập trung nhiều điểm trung tâm: chợ, bảo tàng và bờ sông. Dưới đây là lộ trình nửa ngày kết hợp Chợ Hàn và các điểm lân cận.",
       sections: [
         {
-          id: "trinh-tu",
-          title: "Trình tự gợi ý",
-          body: "Bắt đầu tại <strong>Chợ Hàn</strong> buổi sáng. Bạn có thể tự do vào chợ miễn phí. Sau đó, ghé Bảo tàng Đà Nẵng để tìm hiểu lịch sử thành phố, ăn trưa gần Bạch Đằng rồi đi Chợ Cồn hoặc dạo bờ sông.",
-          bullets: [
-            "Sáng: Chợ Hàn + Bảo tàng Đà Nẵng",
-            "Trưa: ăn gần Bạch Đằng",
-            "Chiều: Chợ Cồn hoặc bờ sông",
-          ],
+          id: "vi-sao-nen-di",
+          title: "Vì sao nên dành nửa ngày ở Hải Châu?",
+          body: "Bắt đầu từ các dãy hàng ở Chợ Hàn, đi xem câu chuyện của thành phố tại Bảo tàng Đà Nẵng rồi trở ra bờ sông để định hướng. Ba điểm nằm cùng phía sông Hàn. Nếu đang ở khách sạn ven biển, chỉ cần sang bờ tây một lần để bắt đầu. Trong khoảng bốn giờ, bạn có thể đi chợ, tham quan một bảo tàng và ăn một bữa thong thả.",
         },
         {
           id: "bao-tang",
-          title: "Bảo tàng và văn hóa",
-          body: "Bảo tàng Đà Nẵng giới thiệu lịch sử và hiện vật địa phương, thích hợp cho không gian trong nhà và ngày mưa. Giờ mở cửa và phí có thể thay đổi, nên xác nhận trước khi đến.",
+          title: "Bốn điểm đáng ghé ở Hải Châu",
+          body: "Chọn ba điểm đầu nếu lần đầu đến Đà Nẵng. Nếu mục tiêu chính là ăn ở chợ, đổi đoạn dạo sông lấy Chợ Cồn và ăn trưa tại đó.",
+          stops: [
+            {
+              title: "1. Vào Chợ Hàn từ Trần Phú",
+              body: "Đặt điểm đến tại <strong>119 Trần Phú</strong>. Cổng Trần Phú hợp với khách xuống xe ở phía trong phố. Nếu đang đi dọc sông, tìm cổng phía Bạch Đằng. Vào từ một cổng rồi ra cổng còn lại nếu lối thông được mở. Dành 35–45 phút để xem đồ khô, trái cây và vải. <a href='/cua-vao-va-mat-bang/'>Xem hướng dẫn cổng vào Chợ Hàn</a>.",
+            },
+            {
+              title: "2. Xem lịch sử thành phố ở Bảo tàng Đà Nẵng",
+              body: "Bảo tàng Đà Nẵng giới thiệu lịch sử và hiện vật địa phương, thích hợp cho không gian trong nhà và ngày mưa. Giờ mở cửa và phí có thể thay đổi, nên xác nhận trước khi đến. Từ cổng chợ đi về phía bắc theo Trần Phú đến <strong>31 Trần Phú</strong>. Chọn điểm ghim cơ sở 1 này để đến đúng bảo tàng. Dành 60–75 phút và chọn vài phòng theo chủ đề bạn quan tâm. <a href='/bao-tang-da-nang/'>Đọc thêm về Bảo tàng Đà Nẵng</a>.",
+            },
+            {
+              title: "3. Đi một đoạn bờ tây sông Hàn",
+              body: "Từ khu bảo tàng, ra phía Bạch Đằng rồi đi về phía Chợ Hàn. Nếu trời dịu và còn sức, đi tiếp về phía đầu cầu Rồng bên Hải Châu. Bạn có thể ngắm sông mà không cần sang cầu. Chọn một đoạn 20–30 phút và kết thúc ở nơi dễ đón xe. <a href='/di-bo-hai-tieng/'>Xem lộ trình đi bộ hai tiếng</a>.",
+            },
+            {
+              title: "4. Dành bữa trưa cho Chợ Cồn",
+              body: "Chợ Cồn ở <strong>290 Hùng Vương</strong>, về phía tây Chợ Hàn. Chọn lối vào gần địa chỉ này và tìm khu hàng ăn trước, vì các dãy hàng khác dễ khiến bạn đi vòng. Nếu đã mua sắm ở Chợ Hàn, dành thời gian ở Chợ Cồn cho một món mặn và một món ngọt. Đi bộ theo Hùng Vương khi trời dịu hoặc đi xe một chặng nếu mang nhiều đồ. <a href='/cho-con/'>Xem hướng dẫn Chợ Cồn</a>.",
+            },
+          ],
         },
         {
           id: "an-va-nghi",
-          title: "Ăn trưa và nghỉ",
+          title: "Mua gì, ăn gì và nghỉ ở đâu?",
           body: "Sau chợ, ghép bữa trưa gần Bạch Đằng rồi tiếp tục. Mang theo bản đồ và điều chỉnh theo sức. Nếu trời mưa, ưu tiên bảo tàng và các điểm trong nhà.",
+          paragraphs: [
+            "Nếu muốn mua quà ở Chợ Hàn, so hai gói cùng trọng lượng trước khi chọn đồ khô hoặc bánh kẹo. Với vải hoặc áo dài, hỏi rõ giá vải, giá may và giờ lấy đồ. Nếu đi máy bay, ưu tiên sản phẩm có nhãn, hỏi quy định của hãng bay hoặc nơi đến trước khi mua mắm hay thực phẩm mang về. <a href='/nen-mua-gi/'>Xem gợi ý mua sắm ở Chợ Hàn</a>.",
+            "Ở Chợ Cồn có mì Quảng, bánh bèo và chè. Nếu đi cùng trẻ nhỏ hoặc muốn nghỉ chân lâu hơn, chọn quán có chỗ ngồi gần Bạch Đằng. Xác nhận giá một tô hoặc một đĩa trước khi gọi. Với món chay, nói rõ nếu bạn cần bỏ cả nước mắm lẫn nước dùng từ thịt. <a href='/an-trua-gan-cho-han/'>Xem các lựa chọn ăn trưa</a>.",
+          ],
+        },
+        {
+          id: "trinh-tu",
+          title: "Lộ trình nửa ngày: 08:30–12:30",
+          body: "Bắt đầu tại <strong>Chợ Hàn</strong> buổi sáng. Bạn có thể tự do vào chợ miễn phí. Sau đó, ghé Bảo tàng Đà Nẵng để tìm hiểu lịch sử thành phố. Kết thúc buổi sáng bằng cách dạo bờ sông rồi ăn trưa gần Bạch Đằng, hoặc đi thẳng đến Chợ Cồn ăn trưa.",
+          paragraphs: ["Nếu cần kết thúc lúc 12:30, gộp điểm cuối vào bữa trưa. Dạo sông rồi ăn gần Bạch Đằng, hoặc ăn ngay ở Chợ Cồn."],
+          bullets: [
+            "08:30–09:15 · Chợ Hàn. Xem hàng trước, mua đồ nặng ở cuối buổi nếu dự định quay lại.",
+            "09:15–09:35 · Đi về phía bắc theo Trần Phú đến bảo tàng. Khoảng thời gian này có chừa lúc qua đường và tìm cửa.",
+            "09:35–10:50 · Bảo tàng Đà Nẵng. Chọn các khu trưng bày bạn muốn xem và hẹn chỗ gặp ở lối ra nếu tách nhóm.",
+            "10:50–12:30 · Dạo bờ sông rồi ăn gần Bạch Đằng, hoặc đi thẳng đến Chợ Cồn ăn trưa. Chọn một nhánh để không phải vội.",
+          ],
+        },
+        {
+          id: "thoi-diem",
+          title: "Nên đi lúc nào?",
+          body: "<a href='https://danangfantasticity.com/en/discovery/famous-local-markets-in-danang'>Cổng du lịch thành phố</a> công bố khung giờ tham khảo 06:00–19:00 cho Chợ Hàn. Từng quầy có thể theo lịch riêng. Buổi sáng thuận tiện vì bạn có thể đi chợ, ghé bảo tàng và kết thúc đúng bữa trưa. Nếu trời nóng, đi đoạn ven sông sớm rồi dành phần muộn hơn trong bảo tàng.",
+          paragraphs: [
+            "Xem <a href='https://nchmf.gov.vn/KttvsiteE/vi-VN/1/da-nang-w55.html'>dự báo Hải Châu của Trung tâm Dự báo khí tượng thủy văn quốc gia</a> trước lúc ra ngoài. Khi mưa nhẹ, rút ngắn đoạn đi bộ và ghé một điểm trong nhà. Khi có cảnh báo mưa lớn hoặc dông, bỏ đoạn bờ sông và làm theo hướng dẫn địa phương. <a href='/lich-trinh-ngay-mua/'>Xem lộ trình ngày mưa</a>.",
+          ],
+        },
+        {
+          id: "di-chuyen",
+          title: "Đến Chợ Hàn và đi giữa các điểm",
+          body: "Từ sân bay Đà Nẵng, nếu đi taxi hoặc xe đặt qua ứng dụng, nhập <strong>Chợ Hàn, 119 Trần Phú</strong> và chọn điểm xuống gần cổng bạn định vào. Nếu đi xe buýt, <a href='https://www.danangbus.vn/roadmap.html'>tra bản đồ tuyến DanaBus</a> theo thời điểm đi. Tuyến 12 kết nối sân bay với các trục trung tâm. Chọn trạm phù hợp rồi kiểm tra quãng đi bộ từ trạm đến chợ.",
+          paragraphs: [
+            "Ở trung tâm, dùng Trần Phú để nối chợ với bảo tàng và Bạch Đằng cho đoạn ven sông. Sang Chợ Cồn là rẽ về phía tây theo Hùng Vương. Dùng vạch qua đường và đừng dựa vào một lối tắt qua chợ: nếu cổng phía sông đóng, vòng theo đường bên ngoài. <a href='/duong-den-cho-han/'>Xem thêm cách đến Chợ Hàn</a>.",
+          ],
+        },
+        {
+          id: "chi-phi",
+          title: "Dự trù chi phí và kiểm tra trước khi đi",
+          body: "Chợ Hàn và đoạn dạo bờ sông là hai điểm miễn phí trong lịch tự túc. Ăn uống, mua sắm, xe và vé bảo tàng tính riêng. <a href='https://danangfantasticity.com/tin-tuc/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich'>Bảng giá tham quan năm 2026 của du lịch thành phố</a> ghi mức phổ thông <strong>50.000 ₫/người/lượt</strong> tại Bảo tàng Đà Nẵng cơ sở 1. <a href='https://baotangdanang.vn/'>Bảo tàng</a> niêm yết 08:00–17:00 hằng ngày. Kiểm tra thông báo mới và điều kiện giảm hoặc miễn vé tại quầy trước khi đi.",
+          paragraphs: [
+            "Để dễ giữ ngân sách, tách tiền vé khỏi tiền ăn và quà. Hỏi tổng tiền trước khi gọi thêm món hoặc mua nhiều gói. Cầm ít tiền lẻ đồng Việt Nam và hỏi quầy có nhận cách thanh toán bạn muốn dùng không. Nếu phải đi xe, xem cước trên ứng dụng hoặc hỏi cách tính trước khi lên.",
+          ],
+        },
+        {
+          id: "nen-danh-bao-lau",
+          title: "Nên dành bao lâu?",
+          body: "Hai giờ đủ cho Chợ Hàn, một đoạn bờ sông ngắn và đồ ăn nhẹ. Nếu muốn vào bảo tàng rồi ngồi ăn, dành khoảng bốn giờ. Nếu muốn mua vải, thử đồ hoặc xem kỹ các phòng trưng bày, để Chợ Cồn sang buổi khác. Đây là thời gian dự trù để bạn chọn điểm, không phải thời gian bắt buộc tại mỗi nơi.",
+        },
+        {
+          id: "chon-lich",
+          title: "Lịch này hợp với ai?",
+          body: "Lần đầu đến Đà Nẵng, chọn một chợ, bảo tàng và đoạn sông ngắn để hiểu vị trí các điểm trung tâm. Nếu ưu tiên ăn uống, giữ Chợ Hàn để mua quà rồi ăn ở Chợ Cồn. Đi cùng trẻ nhỏ, đặt một điểm nghỉ sau chợ thay vì cố đi hết. Nếu cần đường ít bậc, hỏi trước ở từng điểm về lối vào đang mở và bố trí cho xe đón gần cửa. Lối đi trong chợ có thể đông, nên đi từng đoạn ngắn rồi quyết định có tiếp tục hay không.",
         },
       ],
       faq: [
         {
           q: "Có thể đi Hải Châu nửa ngày không?",
-          a: "Có, quận này gom nhiều điểm trung tâm nên kết hợp Chợ Hàn, bảo tàng và bờ sông trong nửa ngày rất thuận tiện.",
+          a: "Có, quận này gom nhiều điểm trung tâm nên kết hợp Chợ Hàn, bảo tàng và bờ sông trong nửa ngày rất thuận tiện. Nếu còn lịch hẹn sau đó, chọn trước một điểm có thể bỏ, thường là Chợ Cồn hoặc đoạn dạo sông.",
         },
         {
           q: "Bảo tàng Đà Nẵng ở đâu và mở cửa khi nào?",
-          a: "Bảo tàng nằm trong trung tâm Hải Châu. Giờ mở cửa và phí có thể thay đổi, hãy xác nhận trước khi đến.",
+          a: "Bảo tàng nằm trong trung tâm Hải Châu. Giờ mở cửa và phí có thể thay đổi, hãy xác nhận trước khi đến. Tìm cơ sở 1 ở 31 Trần Phú để không nhầm với Bảo tàng Điêu khắc Chăm hoặc cơ sở 2.",
         },
         {
           q: "Nên ăn trưa ở đâu?",
-          a: "Khu Bạch Đằng có các quán như Ăn Thôi và nhiều lựa chọn khác. Xác nhận địa chỉ và giờ trước khi đi.",
+          a: "Khu Bạch Đằng có các quán như Ăn Thôi và nhiều lựa chọn khác. Xác nhận địa chỉ và giờ trước khi đi. Nếu cả nhóm muốn thử nhiều món nhỏ, Chợ Cồn thuận tiện hơn việc gọi cả bữa tại một quầy.",
         },
         {
           q: "Ngày mưa thì đi đâu?",
-          a: "Ưu tiên Bảo tàng Đà Nẵng và các điểm trong nhà. Xem thêm lộ trình ngày mưa để biết thêm lựa chọn.",
+          a: "Ưu tiên Bảo tàng Đà Nẵng và các điểm trong nhà. Xem thêm lộ trình ngày mưa để biết thêm lựa chọn. Nếu phải đi qua nhiều đoạn không có mái che, chọn một điểm trong nhà để đón và trả khách cùng chỗ.",
+        },
+        {
+          q: "Hẹn gặp nhau ở cổng nào của Chợ Hàn?",
+          a: "Gửi tên đường cùng điểm ghim. Hẹn phía Trần Phú nếu có người đến bằng ô tô từ trong phố, hoặc phía Bạch Đằng nếu cả nhóm đang đi ven sông. Nhắn lại nếu phải đổi cổng theo biển tại chỗ.",
+        },
+        {
+          q: "Nên chọn Chợ Cồn hay dạo bờ sông?",
+          a: "Chọn Chợ Cồn nếu bữa trưa là điểm chính. Chọn bờ sông nếu đã ăn và muốn có một nơi để đi bộ, chụp ảnh hoặc chờ xe. Chợ Cồn nằm về phía tây, nên để chợ làm điểm cuối nếu đã chọn ghé.",
+        },
+        {
+          q: "Có cần mua vé trước cho cả lộ trình không?",
+          a: "Không cần mua vé cho phần đi chợ và dạo sông. Nếu đi theo đoàn hoặc muốn dùng ưu đãi vé bảo tàng, hỏi trước bảo tàng về cách mua và giấy tờ cần mang. Tour riêng được đặt riêng nếu bạn muốn có hướng dẫn.",
+        },
+        {
+          q: "Có thể gửi hoặc kéo vali trong chợ không?",
+          a: "Nên gửi tại khách sạn hoặc chỗ giữ hành lý bạn đã sắp xếp trước. Đừng tính sẵn vào lịch là chợ có quầy giữ đồ. Nếu chưa gửi được, chọn một điểm có chỗ dừng xe thuận tiện và đi chợ sau.",
+        },
+        {
+          q: "Đi với xe đẩy trẻ em thì nên chọn đoạn nào?",
+          a: "Ưu tiên một đoạn bờ sông ngắn khi trời khô, rồi ghé quán có chỗ ngồi. Ở chợ, nhìn độ rộng và bậc ở cửa trước khi vào. Nếu đông, một người có thể vào mua trong lúc người còn lại chờ ở điểm hẹn.",
+        },
+        {
+          q: "Nếu chỉ đến được sau bữa trưa thì đi thế nào?",
+          a: "Vào bảo tàng trước để có thời gian xem rồi mới ghé Chợ Hàn. Nếu cần mua ở một quầy cụ thể, hỏi giờ quầy trước. Dùng bờ sông làm điểm cuối nếu thời tiết phù hợp.",
+        },
+        {
+          q: "Nên hỏi giá thế nào khi mua đồ khô hoặc vải?",
+          a: "Hỏi “bao nhiêu một gói?” hoặc “bao nhiêu một ký?”, rồi xác nhận trọng lượng và tổng tiền. Với vải, hỏi giá tính theo mét và có bao gồm công may hay chưa.",
+        },
+        {
+          q: "Lịch tự túc khác gì tour thành phố có hướng dẫn?",
+          a: "Lịch tự túc tập trung ở khu vực Chợ Hàn và Hải Châu. Tour riêng được giới thiệu ở trang tiếng Anh ghé thêm những điểm khác của Đà Nẵng và kéo dài khoảng 5–6 giờ. Nếu còn lịch hẹn, xem kỹ giờ đón và nơi kết thúc trước khi chọn.",
         },
       ],
     },
     en: {
-      updated: "1 November 2026",
+      updated: "23 December 2026",
       metaTitle: "Half-Day in Hai Chau: Han Market, Museums & River",
       metaDescription:
-        "A half-day Hai Chau route: Han Market, Da Nang Museum, Con Market and the river. Suggested order and lunch.",
+        "Plan four hours in Hai Chau, Da Nang. Find the Han Market gates, Da Nang Museum, lunch and a riverside walk or Con Market, with budget and rain options.",
       h1: "A half-day exploring Hai Chau",
       lead: "Hai Chau gathers many central sights: markets, museums and the river. Here is a half-day route combining Han Market with nearby points.",
       sections: [
         {
-          id: "order",
-          title: "Suggested order",
-          body: "Start at <strong>Han Market</strong> in the morning, visit Da Nang Museum to understand the city’s history, have lunch near Bach Dang, then head to Con Market or the river embankment in the afternoon.",
-          bullets: [
-            "Morning: Han Market + Da Nang Museum",
-            "Midday: lunch near Bach Dang",
-            "Afternoon: Con Market or riverside",
-          ],
+          id: "why-visit",
+          title: "Why spend half a day in Hai Chau?",
+          body: "Start among the stalls at Han Market, learn how the city grew at Da Nang Museum, then use the river to get your bearings. The stops are all on the same side of the Han River. If you are staying near the beach, cross to the west bank once to start. Four hours gives you time for the market, one museum and a proper lunch.",
         },
         {
           id: "museums",
-          title: "Museums and culture",
-          body: "Da Nang Museum introduces local history and artefacts, good for indoor time and rainy days. Opening hours and fees can change, so confirm before you go.",
+          title: "Four worthwhile stops in Hai Chau",
+          body: "Choose the first three on a first visit. If eating at a market is the point of your morning, trade the riverside stroll for lunch at Con Market.",
+          stops: [
+            {
+              title: "1. Enter Han Market from Tran Phu",
+              body: "Set your destination to <strong>119 Tran Phu</strong>. Use the Tran Phu gate if you are being dropped off on the inland side. If you are already walking by the river, look for the Bach Dang gate. Enter on one side and leave by the other if the passage is open. Allow 35–45 minutes to browse dried goods, fruit and fabric. <a href='/en/entrances-and-layout/'>See the Han Market entrances guide</a>.",
+            },
+            {
+              title: "2. Explore the city’s history at Da Nang Museum",
+              body: "Da Nang Museum introduces local history and artefacts, good for indoor time and rainy days. Opening hours and fees can change, so confirm before you go. From Han Market, follow Tran Phu north to <strong>31 Tran Phu</strong>. Use the Branch 1 pin for this museum. Allow 60–75 minutes and pick a few galleries that interest you. <a href='/en/danang-museum/'>Read about Da Nang Museum</a>.",
+            },
+            {
+              title: "3. Walk a stretch of the Han River’s west bank",
+              body: "From the museum area, head for Bach Dang and walk back toward Han Market. In comfortable weather, continue toward the Hai Chau end of Dragon Bridge. You can get a river view without crossing the bridge. Pick a 20–30 minute stretch and finish where you can easily meet your ride. <a href='/en/two-hour-walk/'>See the two-hour walking route</a>.",
+            },
+            {
+              title: "4. Save lunch for Con Market",
+              body: "Con Market is west of Han Market at <strong>290 Hung Vuong</strong>. Look for the entrance near that address and find the food area before you browse the other aisles. If you have already shopped at Han Market, use your time here for one savoury dish and one sweet. Walk west along Hung Vuong in mild weather or take a short ride if you have bags. <a href='/en/con-market/'>See the Con Market guide</a>.",
+            },
+          ],
         },
         {
           id: "eat-rest",
-          title: "Lunch and rest",
+          title: "Shopping, lunch and a place to rest",
           body: "After the market, fold in lunch near Bach Dang then continue. Carry a map and adjust to your energy. If it rains, prioritise museums and indoor spots.",
+          paragraphs: [
+            "For gifts at Han Market, compare the price of two packs at the same weight before choosing dried goods or sweets. For fabric or an ao dai, ask what the material costs, what tailoring costs and when you can collect it. If you are flying, favour labelled products and check airline or destination rules before buying fish sauce or food to take home. <a href='/en/what-to-buy/'>See what to buy at Han Market</a>.",
+            "At Con Market, look for mi Quang noodles, banh beo rice cakes and che desserts. If you are travelling with children or want a longer break, choose a place with seating near Bach Dang. Confirm the price per bowl or plate before ordering. For a vegetarian meal, say if you also need the fish sauce and meat stock left out. <a href='/en/lunch-near-han-market/'>See lunch options near Han Market</a>.",
+          ],
+        },
+        {
+          id: "order",
+          title: "A half-day route from 8:30 a.m. to 12:30 p.m.",
+          body: "Start at <strong>Han Market</strong> in the morning, then visit Da Nang Museum to understand the city’s history. End the morning with either a river walk followed by lunch near Bach Dang, or lunch at Con Market.",
+          paragraphs: ["If you need to finish by 12:30, combine your last stop with lunch. Walk by the river before eating near Bach Dang, or eat at Con Market and finish there."],
+          bullets: [
+            "8:30–9:15 · Han Market. Browse first and save heavy purchases for the end if you plan to pass back through.",
+            "9:15–9:35 · Head north on Tran Phu to the museum. The time slot includes finding the entrance and crossing streets.",
+            "9:35–10:50 · Da Nang Museum. Pick the galleries you most want to see and agree on an exit meeting point if your group splits up.",
+            "10:50–12:30 · Walk by the river and eat near Bach Dang, or head straight to Con Market for lunch. Choose one branch to keep the morning unhurried.",
+          ],
+        },
+        {
+          id: "best-time",
+          title: "When to go",
+          body: "The <a href='https://danangfantasticity.com/en/discovery/famous-local-markets-in-danang'>city tourism portal</a> lists 6:00 a.m.–7:00 p.m. as Han Market’s reference hours. Individual stalls may keep their own hours. A morning start fits shopping, the museum and lunch together. On a hot day, take the open-air riverside stretch earlier and spend the later part of the morning indoors.",
+          paragraphs: [
+            "Check the <a href='https://nchmf.gov.vn/kttv/en-US/2/hai-chau-tp-da-nang-w55.html'>official Hai Chau forecast</a> before leaving. In light rain, shorten the walk and choose one indoor stop. If a heavy-rain or thunderstorm warning is active, skip the riverfront and follow local guidance. <a href='/en/rainy-day-itinerary/'>See the rainy-day route</a>.",
+          ],
+        },
+        {
+          id: "getting-around",
+          title: "Getting to Han Market and between stops",
+          body: "From Da Nang Airport, enter <strong>Han Market, 119 Tran Phu</strong> as your taxi or ride-hailing destination and choose a drop-off near the side you want to enter. If you take the bus, check the <a href='https://www.danangbus.vn/roadmap.html'>DanaBus route map</a> at the time you travel. Route 12 links the airport with central streets. Pick your stop and check the remaining walk to the market.",
+          paragraphs: [
+            "In central Hai Chau, use Tran Phu between the market and the museum, and Bach Dang for the riverfront. Hung Vuong takes you inland toward Con Market. Use marked crossings. If the river-side market gate is closed, go around on the outside streets. <a href='/en/getting-here/'>See more ways to reach Han Market</a>.",
+          ],
+        },
+        {
+          id: "budget",
+          title: "Budget and booking checks",
+          body: "Han Market and the river walk are free stops on the self-guided route. Food, shopping, rides and museum admission are separate. The <a href='https://danangfantasticity.com/tin-tuc/len-lich-kham-pha-da-nang-2026-cap-nhat-gia-ve-tham-quan-cac-diem-khu-du-lich'>city’s 2026 visitor price list</a> gives <strong>VND 50,000 per person per visit</strong> as the standard Da Nang Museum Branch 1 ticket. The <a href='https://baotangdanang.vn/'>museum</a> lists 8:00 a.m.–5:00 p.m. daily. Check the latest notice and ask at the ticket desk about any discounts or exemptions.",
+          paragraphs: [
+            "Separate your admission money from your food and souvenir budget. Ask for the total before adding dishes or buying multiple packs. Carry small Vietnamese dong notes and ask whether the stall accepts your preferred payment. For a ride, check the in-app fare or ask how the fare is calculated before getting in.",
+          ],
+        },
+        {
+          id: "how-long",
+          title: "How much time should you leave?",
+          body: "Two hours is enough for Han Market, a short river walk and a snack. Allow around four hours if you want the museum and a sit-down lunch too. If you plan to buy fabric, have something fitted or spend longer in the galleries, save Con Market for another outing. The time ranges are for planning, so you can spend longer at the stops you care about.",
+        },
+        {
+          id: "who-should-go",
+          title: "Is this the right half-day for you?",
+          body: "On a first visit, one market, the museum and a short river walk give you your bearings in central Da Nang. If you are here to eat, shop for gifts at Han Market and finish with lunch at Con Market. With children, plan one break after the market. If steps are a concern, ask each venue which entrance is open and arrange a pickup close to the door. Inside the market, try one short stretch first and decide how far to go from there.",
         },
       ],
       faq: [
         {
           q: "Can I do Hai Chau in half a day?",
-          a: "Yes, the district gathers many central sights, so combining Han Market, a museum and the river in half a day is convenient.",
+          a: "Yes, the district gathers many central sights, so combining Han Market, a museum and the river in half a day is convenient. If you have another appointment afterward, pick a stop you can drop, usually Con Market or the river walk.",
         },
         {
           q: "Where is Da Nang Museum and when is it open?",
-          a: "The museum is in central Hai Chau. Opening hours and fees can change, so confirm before visiting.",
+          a: "The museum is in central Hai Chau. Opening hours and fees can change, so confirm before visiting. Use the Branch 1 address at 31 Tran Phu to distinguish it from the Museum of Cham Sculpture and from Branch 2.",
         },
         {
           q: "Where should I have lunch?",
-          a: "The Bach Dang area has spots such as An Thoi and other choices. Confirm the address and hours before going.",
+          a: "The Bach Dang area has spots such as An Thoi and other choices. Confirm the address and hours before going. If your group wants to share several small dishes, Con Market is an easy place to order from different stalls.",
         },
         {
           q: "Where to go on a rainy day?",
-          a: "Prioritise Da Nang Museum and other indoor spots. See the rainy-day itinerary for more options.",
+          a: "Prioritise Da Nang Museum and other indoor spots. See the rainy-day itinerary for more options. If there are several exposed walks between your stops, choose one indoor stop where you can be dropped off and picked up at the same place.",
+        },
+        {
+          q: "Which Han Market gate is best for meeting someone?",
+          a: "Send both the street name and a map pin. Pick Tran Phu if someone is arriving by car from inland, or Bach Dang if everyone is already along the river. Text the group if on-site signs send you to another gate.",
+        },
+        {
+          q: "Should I choose Con Market or the river walk?",
+          a: "Choose Con Market if lunch is the priority. Choose the river if you have eaten and want a walk, a photo stop or somewhere to wait for your ride. Con Market is farther inland, so make it your last stop if you go.",
+        },
+        {
+          q: "Do I need to book this itinerary in advance?",
+          a: "The market and river walk require no booking. For a group museum visit or a discounted ticket, ask the museum about booking and any documents you should bring. Book the private tour separately if you want a guide.",
+        },
+        {
+          q: "Can I bring or store a suitcase at the market?",
+          a: "Leave it at your hotel or with a luggage service you have arranged. Do not count on luggage storage at the market. If you cannot drop off your bags, start with a stop where your ride can pull up easily and save the market for later.",
+        },
+        {
+          q: "Which part works if I have a stroller?",
+          a: "Start with a short riverfront stretch in dry weather and a seated stop. At the market, check the gate for steps and clear space before entering. If it is busy, one adult can shop while another waits with the stroller at an agreed spot.",
+        },
+        {
+          q: "What if I can only start after lunch?",
+          a: "Go to the museum first, then Han Market. If you need something from a specific stall, find out when it closes. Make the river your last stop if the weather suits.",
+        },
+        {
+          q: "How should I ask for prices on dried goods or fabric?",
+          a: "Ask whether the price is per pack or per kilo, then confirm the actual weight and total. For fabric, ask about the price per metre and whether it includes tailoring.",
+        },
+        {
+          q: "How does this self-guided walk differ from the private tour?",
+          a: "The walk stays around Han Market and central Hai Chau. The optional private tour visits more of Da Nang and takes about 5–6 hours. Check the pickup time and drop-off location before choosing it if you have plans later that day.",
         },
       ],
     },

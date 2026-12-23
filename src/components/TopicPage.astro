@@ -3,8 +3,9 @@
 // Content, FAQ and related links all come from the topic registry so the two
 // language editions stay in sync and self-link through the cluster.
 import MainLayout from "../layouts/MainLayout.astro";
+import TopicRelated from "./TopicRelated.astro";
 import { getTopic, topicRelated } from "../data/topics";
-import type { Language } from "../data/content";
+import { market, type Language } from "../data/content";
 import { buildTopicSchemas } from "../lib/schema";
 
 interface Props {
@@ -21,6 +22,20 @@ const path = vi ? `/${topic.slug.vi}/` : `/en/${topic.slug.en}/`;
 const schemas = buildTopicSchemas(topic, lang, path, Astro.site?.toString());
 const related = topicRelated(topic, lang);
 const updated = c.updated;
+const isHaiChau = topicId === "half-day-hai-chau";
+if (isHaiChau) {
+  const pageUrl = new URL(path, Astro.site ?? "https://hanmarket.org").href;
+  schemas.push({
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": pageUrl + "#article",
+    headline: c.h1,
+    description: c.metaDescription,
+    inLanguage: lang,
+    mainEntityOfPage: { "@id": pageUrl + "#webpage" },
+    image: new URL("/images/han-market-overview.jpg", pageUrl).href,
+  });
+}
 ---
 <MainLayout lang={lang} title={c.metaTitle} description={c.metaDescription} path={path} structuredData={schemas}>
   <section class="hero topic-hero">
@@ -29,6 +44,14 @@ const updated = c.updated;
       <p class="eyebrow">{vi ? "Cẩm nang độc lập · Đà Nẵng" : "Independent guide · Da Nang"}</p>
       <h1 class="display" id="topic-title">{c.h1}</h1>
       <p class="hero-lead">{c.lead}</p>
+      {isHaiChau && (
+        <div class="hero-actions">
+          <a class="btn btn-primary" href={vi ? "#trinh-tu" : "#order"}>{vi ? "Xem lộ trình nửa ngày" : "See the half-day route"}</a>
+          {vi
+            ? <a class="btn btn-outline" href={market.mapsShareUrl} target="_blank" rel="noopener noreferrer">Mở bản đồ Chợ Hàn</a>
+            : <a class="btn btn-outline" href="#guided-tour">See the optional guided tour</a>}
+        </div>
+      )}
     </div></div>
   </section>
 
@@ -38,6 +61,13 @@ const updated = c.updated;
         <div><p class="eyebrow">{vi ? "Hướng dẫn" : "Guide"}</p><h2 class="display section-title" id={`${s.id}-title`}>{s.title}</h2></div>
         <div class="section-text">
           <p set:html={s.body}></p>
+          {s.paragraphs?.map((paragraph) => <p class="mt-4" set:html={paragraph}></p>)}
+          {s.stops?.map((stop) => (
+            <div class="mt-5">
+              <h3 class="font-semibold">{stop.title}</h3>
+              <p set:html={stop.body}></p>
+            </div>
+          ))}
           {s.bullets && <ul class="topic-bullets">{s.bullets.map((b) => <li>{b}</li>)}</ul>}
         </div>
       </div>
@@ -45,7 +75,7 @@ const updated = c.updated;
   ))}
 
   {topicId === "half-day-hai-chau" && !vi && (
-    <section class="rail-section tour-section" aria-labelledby="tour-title">
+    <section class="rail-section tour-section" id="guided-tour" aria-labelledby="tour-title">
       <div class="wrap intro-grid">
         <div><p class="eyebrow">Optional guided outing</p><h2 class="display section-title" id="tour-title">Explore Da Nang with a local guide</h2></div>
         <div class="section-text">
@@ -57,17 +87,7 @@ const updated = c.updated;
     </section>
   )}
 
-  {related.length > 0 && (
-    <section class="related">
-      <div class="wrap">
-        <p class="eyebrow">{vi ? "Đọc tiếp" : "Read next"}</p>
-        <h2 class="display section-title">{vi ? "Hướng dẫn liên quan" : "Related guides"}</h2>
-        <div class="related-grid">
-          {related.map((r) => <a class="related-card" href={r.href}><span>{r.title}</span></a>)}
-        </div>
-      </div>
-    </section>
-  )}
+  {!isHaiChau && <TopicRelated related={related} lang={lang} />}
 
   <section class="faq" id="faq" aria-labelledby="faq-title">
     <div class="wrap faq-layout">
@@ -76,9 +96,18 @@ const updated = c.updated;
     </div>
   </section>
 
+  {isHaiChau && <TopicRelated related={related} lang={lang} />}
+
   <section class="source-note">
     <div class="wrap">
       <div class="source-body">
+        {isHaiChau && (
+          <p>
+            <a href={market.mapsShareUrl} target="_blank" rel="noopener noreferrer">{vi ? "Mở bản đồ Chợ Hàn" : "Open the Han Market map"}</a>
+            {" · "}
+            <a href={vi ? "/cau-song-han/" : "/en/han-river-bridge/"}>{vi ? "Xem hướng dẫn cầu Sông Hàn" : "Read the Han River Bridge guide"}</a>
+          </p>
+        )}
         <p class="source-label">{vi ? `Cập nhật: ${updated}` : `Updated: ${updated}`}</p>
         <p>{vi ? "Cẩm nang du lịch độc lập của bên thứ ba; không phải website chính thức của Chợ Hàn hoặc cơ quan du lịch. Giờ và thông tin có thể thay đổi; xác nhận tại chợ trước chuyến đi." : "An independent third-party visitor guide; not the official website of Han Market or the tourism authority. Hours and details can change; confirm at the market before visiting."}</p>
         <p><a href="https://danangfantasticity.com/en/discovery/famous-local-markets-in-danang" target="_blank" rel="noopener noreferrer">{vi ? "Nguồn: Cổng du lịch thành phố Đà Nẵng ↗" : "Source: Da Nang city tourism portal ↗"}</a></p>
