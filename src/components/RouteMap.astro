@@ -1,0 +1,59 @@
+---
+import type { TopicSection } from "../data/topics";
+interface Props { vi: boolean; routes: TopicSection[] }
+const { vi, routes } = Astro.props;
+const lines = [
+  ["#a13e28", "92,124 88,154 95,202"],
+  ["#176849", "131,87 223,180 283,38"],
+  ["#18528c", "95,207 124,194 223,185"],
+  ["#783d85", "99,124 124,87 93,49"],
+  ["#865813", "102,129 191,305 175,385"],
+];
+---
+<section id="route-map" class="rail-section">
+  <div class="wrap intro-grid">
+    <svg viewBox="0 0 320 415" width="320" height="415" role="img" aria-labelledby="map-name">
+      <title id="map-name">{vi ? "Chợ Hàn ở bờ tây, Sơn Trà phía đông bắc, Trà Quế phía nam" : "Han Market on the west bank, Son Tra northeast and Tra Que south"}</title>
+      <rect width="320" height="415" fill="#f6eddc"/>
+      <path fill="#c5e4e4" d="M0 0H320V415H221Q199 329 230 170L247 87Q325 69 305 24Q248 4 211 60L148 29Q129 115 151 237L132 292Q130 144 116 28Z"/>
+      <path fill="#bdd4ac" d="M215 61Q260 2 305 24Q325 69 247 87Z"/>
+      {lines.map(([color, points]) => <g stroke={color}>
+        <polyline points={points} fill="none" stroke-width="3" stroke-dasharray="6 4"/>
+        {points.split(" ").map(p => <circle cx={p.split(",")[0]} cy={p.split(",")[1]} r="4" fill="white" stroke-width="2"/>)}
+      </g>)}
+      <g class="labels" fill="#122f3b" font-size="12" font-weight="600">
+        <text x="10" y="19">↑ {vi ? "Bắc" : "N"}</text>
+        <text x="8" y="39">{vi ? "BT Đà Nẵng" : "City Museum"}</text>
+        <text x="5" y="72">{vi ? "Cầu" : "Han"}<tspan x="5" dy="18">{vi ? "Sông Hàn" : "Bridge"}</tspan></text>
+        <text x="5" y="119">{vi ? "Chợ" : "Han"}<tspan x="5" dy="18">{vi ? "Hàn" : "Market"}</tspan></text>
+        <text x="5" y="178">{vi ? "Nhà thờ" : "Cathedral"}</text>
+        <text x="5" y="240">{vi ? "BT Chăm" : "Cham Museum"}</text>
+        <text x="172" y="222">{vi ? "Cầu Rồng" : "Dragon Bridge"}</text>
+        <text x="220" y="23">Linh Ứng</text>
+        <text x="237" y="181">Mỹ Khê</text>
+        <text x="21" y="311">{vi ? "Ngũ Hành Sơn" : "Marble Mountains"}</text>
+        <text x="76" y="390">Trà Quế</text>
+      </g>
+    </svg>
+    <div>
+      <h2 class="display section-title">{vi ? "Chọn một tuyến" : "Pick a route"}</h2>
+      <p>{vi ? "Sơ đồ không theo tỉ lệ. Chọn tuyến rồi mở bản đồ từng điểm để tìm đường." : "Sketch map, not to scale. Pick a route, then open each stop’s map for directions."}</p>
+      {routes.map((r,i) => <a href={'#'+r.id} style={'border-color:'+lines[i][0]}>
+        <strong>{r.title}</strong>
+        <span>{r.stops?.map(s => s.title.slice(4)).join(" → ")}</span>
+      </a>)}
+    </div>
+  </div>
+</section>
+<style>
+  svg { width:100%; height:auto; max-width:420px; margin:auto }
+  a { display:grid; gap:.25rem; min-height:48px; border-left:6px solid; margin-top:1rem; padding:.6rem 1rem; background:var(--paper-light); color:var(--indigo); text-decoration:none }
+  a:hover strong { text-decoration:underline }
+  a:focus-visible { outline:3px solid var(--indigo); outline-offset:3px }
+  #route-map, :global(.rail-section[id^="route-"]) { scroll-margin-top:90px }
+  :global(.topic-hero:has(a[href="#route-map"]) .btn) { min-height:48px }
+  @media(max-width:600px) {
+    .labels { font-size:16px; font-family:Arial,sans-serif }
+    :global(.topic-hero:has(a[href="#route-map"]) .btn) { width:100% }
+  }
+</style>

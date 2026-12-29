@@ -2,6 +2,7 @@
 // Renders one long-tail topic page for a given language.
 // Content, FAQ and related links all come from the topic registry so the two
 // language editions stay in sync and self-link through the cluster.
+import RouteMap from "./RouteMap.astro";
 import MainLayout from "../layouts/MainLayout.astro";
 import TopicRelated from "./TopicRelated.astro";
 import { getTopic, topicRelated } from "../data/topics";
@@ -44,6 +45,10 @@ if (isHaiChau) {
       <p class="eyebrow">{vi ? "Cẩm nang độc lập · Đà Nẵng" : "Independent guide · Da Nang"}</p>
       <h1 class="display" id="topic-title">{c.h1}</h1>
       <p class="hero-lead">{c.lead}</p>
+      {topicId === "da-nang-travel-map" && <div class="hero-actions">
+        <a class="btn btn-primary" href="#route-map">{vi ? "Xem bản đồ 5 tuyến" : "See all five routes"}</a>
+        <a class="btn btn-outline" href={market.mapsShareUrl}>{vi ? "Mở vị trí Chợ Hàn" : "Locate Han Market"}</a>
+      </div>}
       {isHaiChau && (
         <div class="hero-actions">
           <a class="btn btn-primary" href={vi ? "#trinh-tu" : "#order"}>{vi ? "Xem lộ trình nửa ngày" : "See the half-day route"}</a>
@@ -54,6 +59,8 @@ if (isHaiChau) {
       )}
     </div></div>
   </section>
+
+  {topicId === "da-nang-travel-map" && <RouteMap vi={vi} routes={c.sections.slice(0, 5)} />}
 
   {c.sections.map((s) => (
     <section class="rail-section" id={s.id} aria-labelledby={`${s.id}-title`}>

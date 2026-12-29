@@ -1,3 +1,4 @@
+import { mapGuides } from "./mapGuides";
 // Topic registry for Han Market long-tail content pages.
 // Each topic carries parallel Vietnamese (default) and English content so the
 // two language editions stay in sync for hreflang and internal linking.
@@ -50,10 +51,11 @@ export const TOPIC_GROUPS: Record<TopicGroupId, { vi: string; en: string; order:
   food: { vi: "Ăn uống quanh chợ", en: "Food & coffee nearby", order: 3 },
   transport: { vi: "Đường đi & di chuyển", en: "Getting here & transport", order: 4 },
   nearby: { vi: "So sánh & lân cận", en: "Nearby comparisons", order: 5 },
-  routes: { vi: "Lộ trình đi bộ", en: "Walking routes", order: 6 },
+  routes: { vi: "Lộ trình tham quan", en: "Visitor routes", order: 6 },
 };
 
 export const TOPICS: Topic[] = [
+  ...mapGuides,
   {
     id: "opening-hours",
     group: "market",
