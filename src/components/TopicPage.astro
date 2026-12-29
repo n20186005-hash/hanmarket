@@ -61,6 +61,12 @@ if (isHaiChau) {
   </section>
 
   {topicId === "da-nang-travel-map" && <RouteMap vi={vi} routes={c.sections.slice(0, 5)} />}
+  {topicId === "da-nang-travel-map" && !vi && (
+    <aside class="wrap tour-section" style="padding-block: 1.5rem">
+      <p>Han Market is free to visit on your own. Prefer a guide? This paid private tour in English covers Han Market and other Da Nang sights in 5–6 hours.</p>
+      <a class="tour-cta" style="min-height: 64px; margin-top: 1rem" href="/en/half-day-hai-chau/#guided-tour">See private tour details and booking options</a>
+    </aside>
+  )}
 
   {c.sections.map((s) => (
     <section class="rail-section" id={s.id} aria-labelledby={`${s.id}-title`}>
